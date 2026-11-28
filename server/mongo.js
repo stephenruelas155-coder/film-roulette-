@@ -6,16 +6,189 @@ import { fileURLToPath } from 'url';
 import { dirname, join } from 'path';
 import { ObjectId } from 'mongodb';
 import bcrypt from 'bcrypt';
-import { readFile } from 'fs/promises';
+import { readFile, writeFile } from 'fs/promises';
+import session from 'express-session';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = dirname(__filename);
 const app = express();
 const uri = process.env.MONGO_URI;
 const PORT = process.env.PORT || 3000;
+const adminCredentials = JSON.parse(
+    await readFile(
+        join(__dirname, 'adminCredentials.json'),
+        'utf8'
+    )
+);
+
 
 app.use(express.json());
+
+app.set('trust proxy', 1);
+
+app.use(session({
+    secret: adminCredentials.sessionSecret,
+    resave: false,
+    saveUninitialized: false,
+    cookie: {
+        httpOnly: true,
+        secure: 'auto',
+        sameSite: 'lax',
+        maxAge: 1000 * 60 * 60
+    }
+}));
+
+function requireAdmin(req, res, next) {
+    if (req.session.isAdmin) {
+        return next();
+    }
+
+    res.status(401).json({
+        message: 'Administrator login required'
+    });
+}
+
+app.post('/api/admin/login', async (req, res) => {
+    try {
+        const { username, password } = req.body;
+
+        if (
+            username !== adminCredentials.username ||
+            typeof password !== 'string'
+        ) {
+            return res.status(401).json({
+                message: 'Invalid username or password'
+            });
+        }
+
+        const passwordMatches = await bcrypt.compare(
+            password,
+            adminCredentials.passwordHash
+        );
+
+        if (!passwordMatches) {
+            return res.status(401).json({
+                message: 'Invalid username or password'
+            });
+        }
+
+        req.session.regenerate((error) => {
+            if (error) {
+                return res.status(500).json({
+                    message: 'Unable to create session'
+                });
+            }
+
+            req.session.isAdmin = true;
+
+            req.session.save((error) => {
+                if (error) {
+                    return res.status(500).json({
+                        message: 'Unable to save session'
+                    });
+                }
+
+                res.json({
+                    message: 'Login successful'
+                });
+            });
+        });
+
+    } catch (error) {
+        console.error(error);
+
+        res.status(500).json({
+            message: 'Login error'
+        });
+    }
+});
+
+app.get('/api/admin/check', (req, res) => {
+    res.json({
+        authenticated: !!req.session.isAdmin
+    });
+});
+
+app.post('/api/admin/logout', (req, res) => {
+    req.session.destroy((error) => {
+        if (error) {
+            return res.status(500).json({
+                message: 'Logout failed'
+            });
+        }
+
+        res.clearCookie('connect.sid');
+
+        res.json({
+            message: 'Logged out successfully'
+        });
+    });
+});
+
+// Add a movie to films.json (administrator only)
+app.post('/api/admin/films', requireAdmin, async (req, res) => {
+    try {
+        const { title, year, genre, director } = req.body;
+
+        if (
+            typeof title !== 'string' || !title.trim() ||
+            !Number.isInteger(Number(year)) ||
+            typeof genre !== 'string' || !genre.trim() ||
+            typeof director !== 'string' || !director.trim()
+        ) {
+            return res.status(400).json({
+                message: 'Please provide a title, year, genre, and director.'
+            });
+        }
+
+        const filePath = join(__dirname, '../public/database/films.json');
+        const fileData = await readFile(filePath, 'utf8');
+        const films = JSON.parse(fileData);
+
+        const newId = films.length > 0
+            ? Math.max(...films.map(film => Number(film.id) || 0)) + 1
+            : 1;
+
+        const newFilm = {
+            id: newId,
+            title: title.trim(),
+            year: Number(year),
+            genre: genre.trim(),
+            director: director.trim()
+        };
+
+        films.push(newFilm);
+
+        await writeFile(
+            filePath,
+            JSON.stringify(films, null, 4),
+            'utf8'
+        );
+
+        res.status(201).json({
+            message: 'Movie added successfully',
+            film: newFilm
+        });
+
+    } catch (error) {
+        console.error('Error adding movie:', error);
+
+        res.status(500).json({
+            message: 'Unable to add movie'
+        });
+    }
+});
+
+app.get('/admin.html', (req, res) => {
+    if (!req.session.isAdmin) {
+        return res.redirect('/login.html');
+    }
+
+    res.sendFile(join(__dirname, '../public/admin.html'));
+});
+
 app.use(express.static(join(__dirname, '../public')));
+
 app.get('/', (req, res) => {
     res.sendFile(join(__dirname, '../public/home.html'));
 });
