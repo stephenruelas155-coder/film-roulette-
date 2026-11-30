@@ -14,13 +14,28 @@ const __dirname = dirname(__filename);
 const app = express();
 const uri = process.env.MONGO_URI;
 const PORT = process.env.PORT || 3000;
-const adminCredentials = JSON.parse(
-    await readFile(
-        join(__dirname, 'adminCredentials.json'),
-        'utf8'
-    )
-);
 
+async function loadAdminCredentials() {
+    const paths = [
+        join(__dirname, 'adminCredentials.json'),
+        '/etc/secrets/adminCredentials.json'
+    ];
+
+    for (const path of paths) {
+        try {
+            const fileData = await readFile(path, 'utf8');
+            return JSON.parse(fileData);
+        } catch (error) {
+            if (error.code !== 'ENOENT') {
+                throw error;
+            }
+        }
+    }
+
+    throw new Error('Admin credentials file could not be found.');
+}
+
+const adminCredentials = await loadAdminCredentials();
 
 app.use(express.json());
 
