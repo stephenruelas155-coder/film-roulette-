@@ -140,7 +140,7 @@ app.post('/api/admin/logout', (req, res) => {
     });
 });
 
-// Add a movie to films.json (administrator only)
+
 app.post('/api/admin/films', requireAdmin, async (req, res) => {
     try {
         const { title, year, genre, director } = req.body;
