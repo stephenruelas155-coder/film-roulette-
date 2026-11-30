@@ -26,3 +26,17 @@ body {
             padding: 8px;
         }
 
+        #filmCollection {
+            color: white;
+        }
+
+        #filmCollection h2,
+        #filmCollection h3 {
+            color: white;
+        }
+
+        #filmCollection p,
+        #filmCollection span {
+            color: white;
+        }
+
