@@ -42,4 +42,23 @@ body {
         #filmCollection span {
             color: white;
         }
+        
+        #wheelCollection {
+            color: white;
+            background-color: rgba(0, 0, 0, 0.50);
+            padding: 20px;
+        }
+
+        #signinLink {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+            background-color: rgba(0, 0, 0, 0.5);
+            padding: 10px 15px;
+            border-radius: 5px;
+        }
+
 
