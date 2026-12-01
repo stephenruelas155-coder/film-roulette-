@@ -221,7 +221,7 @@ function drawWheel() {
         return;
     }
 
-    const colors = ["#333333", "#555555"];
+    const colors = ["black", "red"];
     const sliceAngle = (Math.PI * 2) / wheelFilms.length;
 
     wheelFilms.forEach((film, index) => {
@@ -339,7 +339,6 @@ function spinWheel() {
         const elapsed = currentTime - startTime;
         const progress = Math.min(elapsed / duration, 1);
 
-        // Slow down gradually
         const easeOut = 1 - Math.pow(1 - progress, 4);
 
         wheelRotation =

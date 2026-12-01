@@ -126,3 +126,42 @@ body {
             border-right: 12px solid transparent;
             border-top: 25px solid white;
         }
+
+            #loginForm,
+            #addFilmForm {
+                color: white;
+                background-color: rgba(0, 0, 0, 0.75);
+                padding: 20px;
+                border-radius: 8px;
+                max-width: 400px;
+            }
+
+            body h1,
+            body h2 {
+                color: white;
+                background-color: rgba(0, 0, 0, 0.75);
+                display: inline-block;
+                padding: 10px 20px;
+                border-radius: 8px;
+            }
+
+            form label {
+                color: white;
+            }
+
+            #loginMessage,
+            #adminMessage {
+                color: white;
+            }
+
+            body a {
+                color: white;
+            }
+
+            #logoutButton {
+                background-color: black;
+                color: white;
+                border: 1px solid white;
+                padding: 10px 15px;
+                border-radius: 5px;
+            }
