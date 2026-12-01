@@ -10,12 +10,24 @@
 [Individual report](https://github.com/stephenruelas155-coder/film-roulette-/blob/main/docs/individualReports)
 
 #Kilo report
-## film-roulette overview
+## Film-roulette overview
+
+## What is film Roulette
 - Film roulette is an application that has a film database that users can search through using the search feature or the filters. Users can then added some movies to the wheel and spin it to randomly select a movie. There is also an admin log in where admins can add in new movies.
+
+### Users
 - The users are movie buffs or casual movie enjoyers who are unsure what movie they should see next. People can go through and look at movies and see their genre, director, and ratting where they can add a selection of movies to the wheel and not have to spend time figuring out what movie they want to see.
+
+### Architecture
 - The first layer is the public websites such as the home, log in, and admin pages. This stage also holds the css and javaScript to so that the search filters and wheel can work. The default movie database also resides in this section. The backend contains the Mongodb connection that allows the wheel to persists even after the user closes the site. The Mongodb is also used to to keep the admin sign in protected.
+
+### Major Dependencies
 - Film roulette depends on a Mongodb server for the wheel data to persists. The site also depends on an imdb api known as TMDB to grab ratings for movies
+
+### Required env Variables
 - The required env variables are MONGO_URI and TMDB_ACCESS_TOKEN
+
+
 ### local setup 
 - npm
 - git
