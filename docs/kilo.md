@@ -63,3 +63,7 @@
 ## Ownership
 - The items that I own are the repo, domain/subdomain, MongoDB, Render, API keys, and demo accounts
 - The GCP is running on course temp credits so I will have to hose the website else where.
+
+## Demo
+![Film Roulette frontpage](assets/front.png)
+![wheel](assets/wheel.png)
