@@ -55,3 +55,7 @@
 ### Next moves
 -add in more filter options
 -clean up the visuals of the overall site
+
+## Ownership
+- The items that I own are the repo, domain/subdomain, MongoDB, Render, API keys, and demo accounts
+- The GCP is running on course temp credits so I will have to hose the website else where.
