@@ -47,6 +47,15 @@ body {
             color: white;
             background-color: rgba(0, 0, 0, 0.50);
             padding: 20px;
+            border-radius: 8px;
+        }
+
+        #wheelTitle {
+            display: inline-block;
+            color: white;
+            background-color: rgba(0, 0, 0, 0.5);
+            padding: 10px 15px;
+            border-radius: 5px;
         }
 
         #signinLink {
