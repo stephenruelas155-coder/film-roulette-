@@ -48,8 +48,9 @@
 
 
 ### Known Limitations
--The Application does not contain many filter options excluding some years, genres, and directors.
--The more movies added the longer the webpage becomes.
+- The Application does not contain many filter options excluding some years, genres, and directors.
+- The more movies added the longer the webpage becomes.
+- The wheel is the same wheel for all users meaning everyone currently uses the same wheel. 
 
 
 ### Next moves
