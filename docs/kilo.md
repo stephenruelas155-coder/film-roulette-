@@ -1,13 +1,13 @@
 #links
 
-[Production app](https://stephen.barrycumbie.com)
-[Final Relase](https://github.com/stephenruelas155-coder/film-roulette-/releases/tag/v1.0-fiml-roulette)
-[Capabilities](https://github.com/stephenruelas155-coder/film-roulette-/blob/main/docs/capabilites)
-[Important decisions](https://github.com/stephenruelas155-coder/film-roulette-/blob/main/docs/importantDecisions)
-[Changes after JULIETT](https://github.com/stephenruelas155-coder/film-roulette-/blob/main/docs/changesAfterJuliett)
-[Known issues](https://github.com/stephenruelas155-coder/film-roulette-/blob/main/docs/knownIssues)
-[Next steps](https://github.com/stephenruelas155-coder/film-roulette-/blob/main/docs/nextSteps)
-[Individual report](https://github.com/stephenruelas155-coder/film-roulette-/blob/main/docs/individualReports)
+-[Production app](https://stephen.barrycumbie.com)
+-[Final Relase](https://github.com/stephenruelas155-coder/film-roulette-/releases/tag/v1.0-fiml-roulette)
+-[Capabilities](https://github.com/stephenruelas155-coder/film-roulette-/blob/main/docs/capabilites)
+-[Important decisions](https://github.com/stephenruelas155-coder/film-roulette-/blob/main/docs/importantDecisions)
+-[Changes after JULIETT](https://github.com/stephenruelas155-coder/film-roulette-/blob/main/docs/changesAfterJuliett)
+-[Known issues](https://github.com/stephenruelas155-coder/film-roulette-/blob/main/docs/knownIssues)
+-[Next steps](https://github.com/stephenruelas155-coder/film-roulette-/blob/main/docs/nextSteps)
+-[Individual report](https://github.com/stephenruelas155-coder/film-roulette-/blob/main/docs/individualReports)
 
 #Kilo report
 ## Film-roulette overview
