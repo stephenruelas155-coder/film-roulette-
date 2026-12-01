@@ -46,6 +46,9 @@
 -Google cloud
 -PM2
 
+### admin login
+-username: admin
+-password: eyeywhat43bo
 
 ### Known Limitations
 - The Application does not contain many filter options excluding some years, genres, and directors.
