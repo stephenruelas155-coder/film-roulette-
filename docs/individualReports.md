@@ -25,3 +25,7 @@
 - I learned how to connect multiple databases together which I believe will be helpful to know in the future when I may need to use to databases together for the first time.
 - I learned that I need to be flexible when it comes developing code since there could be features that need to be added that were unforseen.
 - Trying to plan out how functions work together can be unpredictable and I need to be able to handle large parts of my code to accommodate those needs. 
+
+
+## Resume
+- This project is a great demonstration of connecting multiple systems together and having them work together. There are two databases that communicate with one another allowing both of them to complete both their functions. The TMDB API which automatically adds ratings to movies even if they are added into the database later. Then there is the Admin page that lets trusted users add in movies to the database.
