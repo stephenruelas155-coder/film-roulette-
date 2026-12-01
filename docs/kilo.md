@@ -34,6 +34,7 @@
 -Google cloud
 -PM2
 
+
 ### Known Limitations
 -The Application does not contain many filter options excluding some years, genres, and directors.
 -The more movies added the longer the webpage becomes.
