@@ -24,6 +24,7 @@
 
 ### databse
 -The films database contains id, film title, release year, genre, and director.
+
 ### deployment
 -This application should be deployed on a google cloud serverice
 
@@ -33,7 +34,7 @@
 -Google cloud
 -PM2
 
-###Known Limitations
+### Known Limitations
 -The Application does not contain many filter options excluding some years, genres, and directors.
 -The more movies added the longer the webpage becomes.
 
