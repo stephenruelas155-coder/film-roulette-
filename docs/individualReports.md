@@ -7,18 +7,18 @@
 
 ## Independent Learning 
 - I learned how to connect animation to funciton to make the roulette wheel seem intresing giving it a professonal feel.
-https://github.com/stephenruelas155-coder/film-roulette-/blob/main/public/scripts/filmDisplay.js#L223C1-L406C75
+-https://github.com/stephenruelas155-coder/film-roulette-/blob/main/public/scripts/filmDisplay.js#L223C1-L406C75
 - I also had to learn how connect an API for the first time through this project.
-https://github.com/stephenruelas155-coder/film-roulette-/blob/main/server/mongo.js#L226C1-L283C4
+-https://github.com/stephenruelas155-coder/film-roulette-/blob/main/server/mongo.js#L226C1-L283C4
 
 ## Challenges
 - Trying to figure out how to make my wheel follow along with the wheel functions was quite challenging. The wheel landed on one movie while the text above would out put another. I hade to change the starting postion to be the first movie option so the wheel would not desync with the actual movie choice.
 - I had to figure how to protect the admin password since I could not store password on the frontend. I asked AI about what would be the best approach for keeping my password safe where it recommended storing the admin password check in mongo.js keeping the checks outside of the actual code. I went along with this idea but I also hashed the password to better keep the password safer.
-https://github.com/stephenruelas155-coder/film-roulette-/blob/main/server/mongo.js#L226C1-L283C4
+-https://github.com/stephenruelas155-coder/film-roulette-/blob/main/server/mongo.js#L226C1-L283C4
 
 ## Decisions
 - I wanted an easier way to add movies into the databased without having to edit the code itself. I created the admin system to let trusted users add in movies.
-  https://github.com/stephenruelas155-coder/film-roulette-/blob/main/public/scripts/admin.js
+  -https://github.com/stephenruelas155-coder/film-roulette-/blob/main/public/scripts/admin.js
 - Using TMDB api to give show movie ratings was to give more info on movies without having to manually add in more movies. When more movies are added ratings will automatically be added in.
 
 ## Reflection
