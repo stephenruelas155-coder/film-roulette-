@@ -33,5 +33,62 @@
         "year": 2021,
         "genre": "Action",
         "director": "Destin Daniel Cretton"
+    },
+    {
+        "id": 6,
+        "title": "Gladiator",
+        "year": 2000,
+        "genre": "Action",
+        "director": "Ridley Scott"
+    },
+    {
+        "id": 7,
+        "title": "Mission: Impossible 2",
+        "year": 2000,
+        "genre": "Action",
+        "director": "John Woo"
+    },
+    {
+        "id": 8,
+        "title": "Get Out",
+        "year": 2017,
+        "genre": "Horror",
+        "director": "Jordan Peele"
+    },
+    {
+        "id": 9,
+        "title": "Shrek",
+        "year": 2001,
+        "genre": "Animation",
+        "director": "Andrew Adamson"
+    },
+    {
+        "id": 10,
+        "title": "Monstoers, Inc.",
+        "year": 2001,
+        "genre": "Animation",
+        "director": "Pete Docter"
+    },
+    {
+        "id": 11,
+        "title": "Men in Black II",
+        "year": 2002,
+        "genre": "Action",
+        "director": "Barry Sonnenfeld"
+    },
+    {
+        "id": 12,
+        "title": "Ice Age",
+        "year": 2002,
+        "genre": "Animation",
+        "director": "Chris Wedge"
+    },
+    {
+        "id": 13,
+        "title": "The Lord of the Rings: The Fellowship of the Ring",
+        "year": 2003,
+        "genre": "Adventure",
+        "director": "Peter Jackson"
     }
+
 ]
