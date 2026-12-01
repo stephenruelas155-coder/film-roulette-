@@ -65,5 +65,5 @@
 - The GCP is running on course temp credits so I will have to hose the website else where.
 
 ## Demo
-![Film Roulette frontpage](public/assets/front.png)
-![wheel](public/assets/wheel.png)
+![Film Roulette frontpage](../public/assets/front.png)
+![wheel](../public/assets/wheel.png)
