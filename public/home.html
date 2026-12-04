@@ -10,6 +10,7 @@
 
 <h1>Film Collection</h1>
 
+<a href="login.html" id="signInLink"> Admin Sign In</a>
 
 <body>
 
@@ -29,7 +30,7 @@
 
                 <hr>
 
-                <strong>Choose years</strong>
+                <strong>Choose year</strong>
                 <div id="yearOptions"></div>
             </div>
         </div>
@@ -63,12 +64,20 @@
 
 <div id="filmCollection"></div>
 
-<h2>My Roulette Wheel</h2>
+<h2 id="wheelTitle">My Roulette Wheel</h2>
 
 <button id="spinWheel">Spin Wheel</button>
 <button id="clearWheel">Clear Wheel</button>
 
 <div id="randomMovie"></div>
+
+<div class="wheel-container">
+    <div class="wheel-pointer"></div>
+    <canvas id="wheelCanvas" width="500" height="500"></canvas>
+</div>
+
+<div id="randomMovie"></div>
+
 <div id="wheelCollection"></div>
 
 <script src="scripts/filmDisplay.js"></script>

@@ -5,17 +5,45 @@ const yearOptions = document.getElementById("yearOptions");
 const genreOptions = document.getElementById("genreOptions");
 const directorOptions = document.getElementById("directorOptions");
 const yearSort = document.getElementById("yearSort");
-
 const wheelCollection = document.getElementById("wheelCollection");
+
+const wheelCanvas = document.getElementById("wheelCanvas");
+const wheelContext = wheelCanvas.getContext("2d");
+
+let wheelFilms = [];
+let wheelRotation = 0;
+let isSpinning = false;
 
 let filmData = [];
 
 
 const availableYears = [
+    2000,
+    2001,
+    2002,
+    2003,
+    2004,
+    2005,
+    2006,
+    2007,
+    2008,
+    2009,
+    2010,
+    2011,
+    2012,
+    2013,
     2014,
+    2015,
+    2016,
+    2017,
+    2018,
+    2019,
     2020,
     2021,
     2022,
+    2023,
+    2024,
+    2025,
     2026
 ];
 
@@ -24,13 +52,25 @@ const availableGenres = [
     "Horror",
     "Science fiction",
     "Comedy",
+    "Drama",
+    "Romance",
+    "Thriller",
+    "Adventure",
+    "Animation",
+    "Mystery",
+    "Fantasy"
 ];
 
 const availableDirectors = [
     "Christopher Nolan",
     "Destin Daniel Cretton",
     "Kane Parsons",
-    "Jordan Peele"
+    "Jordan Peele",
+    "Ridley Scott",
+    "John Woo",
+    "Andrew Adamson",
+    "Pete Docter",
+    "Barry Sonnenfeld"
 ];
 
 async function loadFilms() {
@@ -184,6 +224,8 @@ async function loadWheel() {
     const response = await fetch('/api/wheel');
     const films = await response.json();
 
+    wheelFilms = films;
+
     wheelCollection.innerHTML = "";
 
     films.forEach(film => {
@@ -196,6 +238,57 @@ async function loadWheel() {
                 </button>
             </div>
         `;
+    });
+
+    drawWheel();
+}
+
+function drawWheel() {
+    const ctx = wheelContext;
+    const centerX = 250;
+    const centerY = 250;
+    const radius = 230;
+
+    ctx.clearRect(0, 0, 500, 500);
+
+    if (wheelFilms.length === 0) {
+        return;
+    }
+
+    const colors = ["black", "red"];
+    const sliceAngle = (Math.PI * 2) / wheelFilms.length;
+
+    wheelFilms.forEach((film, index) => {
+        const startAngle =
+            -Math.PI / 2 + wheelRotation + index * sliceAngle;
+
+        const endAngle = startAngle + sliceAngle;
+
+        ctx.beginPath();
+        ctx.moveTo(centerX, centerY);
+        ctx.arc(centerX, centerY, radius, startAngle, endAngle);
+        ctx.closePath();
+
+        ctx.fillStyle = colors[index % colors.length];
+        ctx.fill();
+
+        ctx.strokeStyle = "white";
+        ctx.lineWidth = 2;
+        ctx.stroke();
+
+        const middleAngle = startAngle + sliceAngle / 2;
+
+        ctx.save();
+        ctx.translate(centerX, centerY);
+        ctx.rotate(middleAngle);
+
+        ctx.fillStyle = "white";
+        ctx.font = "13px Arial";
+        ctx.textAlign = "right";
+
+        ctx.fillText(film.title, radius - 15, 5, 150);
+
+        ctx.restore();
     });
 }
 
@@ -231,23 +324,79 @@ async function clearWheel() {
     document.getElementById("randomMovie").innerHTML = "";
 }
 
-async function spinWheel() {
-    const response = await fetch('/api/wheel');
-    const films = await response.json();
-
-    if (films.length === 0) {
+function spinWheel() {
+    if (wheelFilms.length === 0) {
         document.getElementById("randomMovie").innerHTML =
             "<p>Your wheel is empty!</p>";
         return;
     }
 
-    const randomIndex = Math.floor(Math.random() * films.length);
-    const selectedMovie = films[randomIndex];
+    if (isSpinning) {
+        return;
+    }
 
-    document.getElementById("randomMovie").innerHTML = `
-        <h3>Your Movie Is:</h3>
-        <h2>${selectedMovie.title}</h2>
-    `;
+    isSpinning = true;
+
+    const spinButton = document.getElementById("spinWheel");
+    spinButton.disabled = true;
+
+    const randomIndex = Math.floor(
+        Math.random() * wheelFilms.length
+    );
+
+    const selectedMovie = wheelFilms[randomIndex];
+
+    const sliceAngle = (Math.PI * 2) / wheelFilms.length;
+
+    const desiredRotation =
+        (Math.PI * 2) -
+        (randomIndex + 0.5) * sliceAngle;
+
+    const currentPosition =
+        ((wheelRotation % (Math.PI * 2)) + Math.PI * 2) %
+        (Math.PI * 2);
+
+    const extraRotation =
+        ((desiredRotation - currentPosition) +
+            Math.PI * 2) % (Math.PI * 2);
+
+    const finalRotation =
+        wheelRotation + (Math.PI * 2 * 5) + extraRotation;
+
+    const startingRotation = wheelRotation;
+    const totalRotation = finalRotation - startingRotation;
+
+    const duration = 5000;
+    const startTime = performance.now();
+
+    function animateWheel(currentTime) {
+        const elapsed = currentTime - startTime;
+        const progress = Math.min(elapsed / duration, 1);
+
+        const easeOut = 1 - Math.pow(1 - progress, 4);
+
+        wheelRotation =
+            startingRotation + totalRotation * easeOut;
+
+        drawWheel();
+
+        if (progress < 1) {
+            requestAnimationFrame(animateWheel);
+        } else {
+            wheelRotation = finalRotation;
+            drawWheel();
+
+            document.getElementById("randomMovie").innerHTML = `
+                <h3>Your Movie Is:</h3>
+                <h2>${selectedMovie.title}</h2>
+            `;
+
+            isSpinning = false;
+            spinButton.disabled = false;
+        }
+    }
+
+    requestAnimationFrame(animateWheel);
 }
 
 loadWheel();
