@@ -29,3 +29,6 @@
 
 ## Resume
 - This project is a great demonstration of connecting multiple systems together and having them work together. There are two databases that communicate with one another allowing both of them to complete both their functions. The TMDB API which automatically adds ratings to movies even if they are added into the database later. Then there is the Admin page that lets trusted users add in movies to the database.
+- admin login
+- -username: admin
+- password: eyeywhat43bo
